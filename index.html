@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voting Ketua OSIS 2025</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: url('https://smaracatur.sch.id/wp-content/uploads/2023/09/Gedung-dan-Fasilitas-Sekolah.webp')
+              no-repeat center center fixed;
+  background-size: cover;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #004aad;
+      color: white;
+      padding: 15px;
+    }
+    header img.logo {
+      height: 60px;
+      margin-right: 15px;
+      border-radius: 8px;
+    }
+    h1 { margin: 0; font-size: 28px; }
+    p { margin: 0; font-size: 14px; }
+
+    .container {
+      margin: 20px auto;
+      max-width: 800px;
+    }
+    .candidate {
+      display: inline-block;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin: 15px;
+      padding: 20px;
+      width: 220px;
+      vertical-align: top;
+    }
+    .candidate img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .candidate h3 { margin: 10px 0 5px; }
+    .candidate p { font-size: 14px; color: #555; }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: #004aad;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #00337f; }
+
+    /* Efek Terima Kasih */
+    #thankyou {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      font-size: 48px;
+      font-weight: bold;
+      color: #28a745;
+      background: rgba(255,255,255,0.9);
+      padding: 30px 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      z-index: 1000;
+      opacity: 0;
+      animation: none;
+    }
+
+    @keyframes popFade {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(-5deg); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(5deg); }
+      70% { transform: translate(-50%, -50%) scale(0.9) rotate(-3deg); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://s3.schoolmedia.id/01-cms-website/sman1padangan.sch.id/editor/CRhrwEGgGPch8iWI3ExeSyMS5S0vYe7XMkMAtt7d.png
+  " alt="Logo Sekolah" class="logo">
+  <div>
+    <h1>Voting Ketua OSIS SMARACATUR 2025</h1>
+    <p></p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="candidate">
+    <img src="https://i.pinimg.com/736x/5a/a6/d2/5aa6d2b945ecffeff0b8e19cc4be5d88.jpg" alt="Alya Pratama">
+    <h3>Alya Pratama</h3>
+    <p>Visi: Literasi & Beasiswa</p>
+    <button onclick="vote('Alya')">Pilih</button>
+  </div>
+
+  <div class="candidate">
+    <img src="https://i.pinimg.com/736x/5a/a6/d2/5aa6d2b945ecffeff0b8e19cc4be5d88.jpg" alt="Bima Santoso">
+    <h3>Bima Santoso</h3>
+    <p>Visi: Ekstrakurikuler & Olahraga</p>
+    <button onclick="vote('Bima')">Pilih</button>
+  </div>
+
+  <div class="candidate">
+    <img src="https://i.pinimg.com/736x/5a/a6/d2/5aa6d2b945ecffeff0b8e19cc4be5d88.jpg" alt="Citra Dewi">
+    <h3>Citra Dewi</h3>
+    <p>Visi: Teknologi & Inovasi</p>
+    <button onclick="vote('Citra')">Pilih</button>
+  </div>
+
+  <div id="thankyou">✅ TERIMA KASIH SUDAH MEMILIH!</div>
+
+  <br><br>
+  <button onclick="showResults()">Lihat Hasil Suara</button>
+  <button onclick="resetVotes()">Reset Suara</button>
+
+  <div id="results"></div>
+</div>
+
+<script>
+  let votes = { Alya: 0, Bima: 0, Citra: 0 };
+
+  function vote(name) {
+    votes[name]++;
+    let ty = document.getElementById("thankyou");
+    ty.style.display = "block";
+    ty.style.animation = "popFade 0.8s ease forwards";
+
+    setTimeout(() => {
+      ty.style.animation = "fadeOut 1s forwards";
+      setTimeout(() => {
+        ty.style.display = "none";
+      }, 1000);
+    }, 2000);
+  }
+
+  function showResults() {
+    let pin = prompt("Masukkan PIN untuk melihat hasil:");
+    if (pin === "123") {
+      let resultDiv = document.getElementById("results");
+      resultDiv.innerHTML = `
+        <h2>📊 Hasil Voting</h2>
+        <p>Alya Pratama: ${votes.Alya} suara</p>
+        <p>Bima Santoso: ${votes.Bima} suara</p>
+        <p>Citra Dewi: ${votes.Citra} suara</p>
+      `;
+      resultDiv.style.display = "block";
+    } else {
+      alert("PIN salah!");
+    }
+  }
+
+  function resetVotes() {
+    let pin = prompt("Masukkan PIN untuk reset:");
+    if (pin === "123") {
+      votes = { Alya: 0, Bima: 0, Citra: 0 };
+      document.getElementById("results").style.display = "none";
+      alert("✅ Semua suara berhasil direset.");
+    } else {
+      alert("PIN salah!");
+    }
+  }
+</script>
+
+</body>
+</html>
